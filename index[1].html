@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#142e2c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Fingerprint">
+<meta name="description" content="Fingerprint — a competency profiling instrument by SinglePoint Analytics.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2096%2096%22%20width%3D%2296%22%20height%3D%2296%22%20role%3D%22img%22%20aria-label%3D%22Fingerprint%20mark%22%3E%0A%20%20%3Ccircle%20cx%3D%2248.0%22%20cy%3D%2248.0%22%20r%3D%2233%22%20fill%3D%22none%22%20stroke%3D%22%230f7a76%22%20stroke-opacity%3D%220.22%22%20stroke-width%3D%221.4%22/%3E%0A%20%20%3Cellipse%20cx%3D%2248.0%22%20cy%3D%2248.0%22%20rx%3D%2233.00%22%20ry%3D%2233.00%22%20fill%3D%22none%22%20stroke%3D%22%230f7a76%22%20stroke-opacity%3D%220.2%22%20stroke-width%3D%221.2%22/%3E%0A%20%20%3Cellipse%20cx%3D%2248.0%22%20cy%3D%2248.0%22%20rx%3D%2233.00%22%20ry%3D%2220.46%22%20fill%3D%22none%22%20stroke%3D%22%230f7a76%22%20stroke-opacity%3D%220.16%22%20stroke-width%3D%221.2%22/%3E%0A%20%20%3Cellipse%20cx%3D%2248.0%22%20cy%3D%2248.0%22%20rx%3D%2233.00%22%20ry%3D%229.90%22%20fill%3D%22none%22%20stroke%3D%22%230f7a76%22%20stroke-opacity%3D%220.13%22%20stroke-width%3D%221.2%22/%3E%0A%20%20%3Cellipse%20cx%3D%2248.0%22%20cy%3D%2248.0%22%20rx%3D%2213.20%22%20ry%3D%2233.00%22%20fill%3D%22none%22%20stroke%3D%22%230f7a76%22%20stroke-opacity%3D%220.18%22%20stroke-width%3D%221.2%22/%3E%0A%20%20%3Cellipse%20cx%3D%2248.0%22%20cy%3D%2248.0%22%20rx%3D%2224.42%22%20ry%3D%2233.00%22%20fill%3D%22none%22%20stroke%3D%22%230f7a76%22%20stroke-opacity%3D%220.14%22%20stroke-width%3D%221.2%22/%3E%0A%20%20%3Cpath%20d%3D%22M%2055.88%2046.61%20A%208.00%208.00%200%201%201%2050.74%2040.48%22%20fill%3D%22none%22%20stroke%3D%22%23142e2c%22%20stroke-width%3D%222.5%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%3Cpath%20d%3D%22M%2035.81%2049.17%20A%2013.00%2013.00%200%201%201%2041.82%2059.56%22%20fill%3D%22none%22%20stroke%3D%22%23142e2c%22%20stroke-width%3D%222.5%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%3Cpath%20d%3D%22M%2062.10%2061.95%20A%2018.00%2018.00%200%201%201%2067.50%2047.12%22%20fill%3D%22none%22%20stroke%3D%22%23142e2c%22%20stroke-width%3D%222.5%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%3Cpath%20d%3D%22M%2052.20%2026.49%20A%2023.00%2023.00%200%201%201%2033.94%2033.14%22%20fill%3D%22none%22%20stroke%3D%22%23142e2c%22%20stroke-width%3D%222.5%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%3Cpath%20d%3D%22M%2037.23%2074.09%20A%2028.00%2028.00%200%201%201%2059.92%2076.07%22%20fill%3D%22none%22%20stroke%3D%22%23142e2c%22%20stroke-width%3D%222.5%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%3Cpath%20d%3D%22M%2047.05%2047.96%20A%204.2%204.2%200%201%201%2054.95%2050.84%22%20fill%3D%22none%22%20stroke%3D%22%23142e2c%22%20stroke-width%3D%222.5%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%3Ccircle%20cx%3D%2262.98%22%20cy%3D%2236.96%22%20r%3D%227.4%22%20fill%3D%22%23f7f9f7%22/%3E%0A%20%20%3Ccircle%20cx%3D%2262.98%22%20cy%3D%2236.96%22%20r%3D%227.4%22%20fill%3D%22none%22%20stroke%3D%22%23d99a1c%22%20stroke-opacity%3D%220.5%22%20stroke-width%3D%221.6%22/%3E%0A%20%20%3Ccircle%20cx%3D%2262.98%22%20cy%3D%2236.96%22%20r%3D%223.6%22%20fill%3D%22%23d99a1c%22/%3E%0A%20%20%3Ccircle%20cx%3D%2262.98%22%20cy%3D%2236.96%22%20r%3D%221.3%22%20fill%3D%22%23f7f9f7%22/%3E%0A%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Fingerprint — Competency Instrument</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
+
+:root{
+  --paper:#e7ebe8; --card:#f7f9f7; --card2:#fbfcfb;
+  --ink:#142e2c; --ink-soft:#48615d; --ink-faint:#7a8f8b;
+  --line:#cdd6d1; --line-soft:#dde4e0;
+  --signal:#0f7a76; --signal-deep:#0a5f5c; --warn:#b5533a;
+  --d1:#e2574c; --d2:#8e5aa8; --d3:#4f9d69; --d4:#e08a3c;
+  --d5:#cf9b1f; --d6:#2f9aa0; --d7:#b5333e;
+  --t-stat:#3a6ea5; --t-gis:#2f9aa0; --t-data:#9a6fb0;
+  --shadow:0 1px 0 rgba(20,46,44,.04), 0 8px 24px -16px rgba(20,46,44,.28);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--paper);
+  background-image:linear-gradient(var(--line-soft) 1px,transparent 1px),linear-gradient(90deg,var(--line-soft) 1px,transparent 1px);
+  background-size:30px 30px;background-position:-1px -1px;
+  color:var(--ink);font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;
+}
+.mono{font-family:'IBM Plex Mono',monospace}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px 80px}
+
+header.top{border-bottom:1px solid var(--line);background:rgba(231,235,232,.82);backdrop-filter:blur(8px);position:sticky;top:0;z-index:20}
+.top-in{max-width:1060px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:baseline;gap:10px}
+.brand .mark{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:19px;letter-spacing:-.02em}
+.brand .sub{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-faint)}
+.tabs{display:flex;gap:4px;margin-left:auto;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px;flex-wrap:wrap}
+.tab{font:inherit;font-size:13px;font-weight:600;border:0;background:transparent;color:var(--ink-soft);padding:7px 14px;border-radius:999px;cursor:pointer;transition:.15s}
+.tab[aria-selected="true"]{background:var(--ink);color:#fff}
+.tab:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
+
+.hero{padding:46px 0 26px;max-width:780px}
+.eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--signal);font-weight:600;margin:0 0 14px}
+h1{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(34px,5.2vw,54px);line-height:1.02;letter-spacing:-.03em;margin:0 0 18px}
+h1 em{font-style:normal;color:var(--signal)}
+.lede{font-size:17px;color:var(--ink-soft);max-width:620px;margin:0 0 24px}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap}
+button.primary{font:inherit;font-weight:600;font-size:15px;cursor:pointer;background:var(--ink);color:#fff;border:0;border-radius:10px;padding:12px 22px;transition:.15s}
+button.primary:hover{background:var(--signal-deep)}
+button.ghost{font:inherit;font-weight:600;font-size:15px;cursor:pointer;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px 22px;transition:.15s}
+button.ghost:hover{border-color:var(--ink);background:var(--card)}
+button:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
+
+.principles{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:36px 0 0}
+@media(max-width:640px){.principles{grid-template-columns:1fr}}
+.principle{background:var(--card);padding:20px}
+.principle .n{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--signal);font-weight:600}
+.principle h3{font-family:'Bricolage Grotesque',sans-serif;font-size:16px;margin:8px 0 6px;letter-spacing:-.01em}
+.principle p{margin:0;font-size:13.5px;color:var(--ink-soft);line-height:1.45}
+
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:40px 0 18px;flex-wrap:wrap}
+.section-head h2{font-family:'Bricolage Grotesque',sans-serif;font-size:26px;letter-spacing:-.02em;margin:0}
+.section-head p{margin:6px 0 0;color:var(--ink-soft);font-size:14px;max-width:560px}
+.progress{font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--ink-soft);white-space:nowrap}
+.progress b{color:var(--ink)}
+
+.legend-axes{display:flex;gap:18px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:22px}
+.legend-axes .ax{font-size:12.5px;color:var(--ink-soft)}
+.legend-axes .ax b{color:var(--ink);font-weight:600}
+
+.domain{border:1px solid var(--line);border-radius:14px;margin-bottom:14px;background:var(--card);overflow:hidden}
+.domain-bar{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:0;background:transparent;cursor:pointer;padding:16px 18px;font:inherit}
+.domain-bar:focus-visible{outline:2px solid var(--signal);outline-offset:-2px}
+.dchip{width:11px;height:34px;border-radius:3px;flex:0 0 auto}
+.domain-bar .dlabel{flex:1}
+.domain-bar .dnum{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;color:var(--ink-faint);text-transform:uppercase}
+.domain-bar .dname{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:16.5px;letter-spacing:-.01em;display:block;margin-top:1px}
+.domain-bar .dscore{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--ink-soft);text-align:right}
+.domain-bar .dscore b{font-size:18px;color:var(--ink);display:block}
+.chev{transition:.2s;color:var(--ink-faint)}
+.domain.open .chev{transform:rotate(90deg)}
+.domain-body{display:none;border-top:1px solid var(--line-soft);padding:6px 0 4px}
+.domain.open .domain-body{display:block}
+
+.comp{padding:15px 18px;border-bottom:1px solid var(--line-soft)}
+.comp:last-child{border-bottom:0}
+.comp .ctop{display:flex;justify-content:space-between;gap:14px;align-items:baseline;margin-bottom:11px}
+.comp .ctext{font-size:14.5px;font-weight:500;line-height:1.35}
+.comp .csrc{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--ink-faint);white-space:nowrap;padding-top:2px}
+.controls{display:grid;grid-template-columns:1fr;gap:9px}
+@media(min-width:680px){.controls{grid-template-columns:1.5fr 1fr 1fr 1fr}}
+.ctrl .clab{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:5px;font-weight:600}
+.seg{display:flex;gap:3px;flex-wrap:wrap}
+.seg button{font:inherit;font-size:12px;font-weight:500;cursor:pointer;flex:1;min-width:fit-content;border:1px solid var(--line);background:var(--card2);color:var(--ink-soft);padding:6px 8px;border-radius:7px;transition:.12s;white-space:nowrap}
+.seg button:hover{border-color:var(--ink-faint)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.seg.tone button[aria-pressed="true"]{background:var(--signal);border-color:var(--signal)}
+.seg button:focus-visible{outline:2px solid var(--signal);outline-offset:1px}
+
+/* toolkit */
+.toolcat{border:1px solid var(--line);border-radius:14px;margin-bottom:16px;background:var(--card);overflow:hidden}
+.toolcat-head{display:flex;align-items:center;gap:12px;padding:15px 18px;border-bottom:1px solid var(--line-soft)}
+.toolcat-head .tchip{width:11px;height:26px;border-radius:3px}
+.toolcat-head h3{font-family:'Bricolage Grotesque',sans-serif;font-size:16.5px;margin:0;letter-spacing:-.01em}
+.toolcat-head .tcount{margin-left:auto;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink-soft)}
+.tool{display:flex;align-items:center;gap:14px;padding:11px 18px;border-bottom:1px solid var(--line-soft)}
+.tool:last-of-type{border-bottom:0}
+.tool .tname{flex:1;font-size:14px;font-weight:500}
+.tool .tname small{color:var(--ink-faint);font-weight:400;font-size:12px}
+.tool .seg{flex:0 0 auto}
+.addtool{display:flex;gap:8px;padding:12px 18px;background:var(--card2);border-top:1px solid var(--line-soft)}
+.addtool input{font:inherit;font-size:13.5px;flex:1;border:1px solid var(--line);border-radius:8px;padding:8px 11px;background:#fff;color:var(--ink)}
+.addtool input:focus-visible{outline:2px solid var(--signal);outline-offset:1px}
+.addtool button{font:inherit;font-size:13px;font-weight:600;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:0 14px;cursor:pointer;color:var(--ink)}
+.addtool button:hover{border-color:var(--ink)}
+
+/* readout */
+.readout-grid{display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:860px){.readout-grid{grid-template-columns:1.15fr .85fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--shadow)}
+.panel.feature{border-color:var(--signal);box-shadow:0 8px 30px -18px rgba(15,122,118,.6)}
+.panel h3{font-family:'Bricolage Grotesque',sans-serif;font-size:18px;letter-spacing:-.01em;margin:0 0 3px}
+.panel .ph-sub{font-size:13px;color:var(--ink-soft);margin:0 0 16px}
+.radar-legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:6px;font-size:12.5px;color:var(--ink-soft)}
+.radar-legend span{display:inline-flex;align-items:center;gap:7px}
+.swatch{width:18px;height:0;border-top-width:3px;border-top-style:solid;display:inline-block}
+.swatch.fill{height:11px;border:0;border-radius:2px}
+
+.rolepick{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+select{font:inherit;font-size:14px;color:var(--ink);background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:9px 12px;cursor:pointer}
+select:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
+.fit{font-family:'IBM Plex Mono',monospace;margin-left:auto;font-size:13px;color:var(--ink-soft)}
+.fit b{font-size:22px;color:var(--ink)}
+.gaps{margin:16px 0 0;display:flex;flex-direction:column;gap:8px}
+.gap{display:flex;align-items:center;gap:12px;font-size:13.5px}
+.gap .gname{flex:1}
+.gap .gbar{flex:0 0 120px;height:7px;border-radius:4px;background:var(--line-soft);position:relative;overflow:hidden}
+.gap .gbar i{position:absolute;left:0;top:0;bottom:0;border-radius:4px}
+.gap .gtag{font-family:'IBM Plex Mono',monospace;font-size:11.5px;width:70px;text-align:right}
+.gap.met .gtag{color:var(--signal)}
+.gap.short .gtag{color:var(--warn)}
+
+/* practice spectrum */
+.breadth{display:flex;align-items:baseline;gap:14px;margin:0 0 6px;flex-wrap:wrap}
+.breadth .big{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:52px;line-height:1;letter-spacing:-.03em;color:var(--signal)}
+.breadth .blab{font-size:14px;color:var(--ink-soft);max-width:340px}
+.compare{font-size:13px;color:var(--ink-soft);background:var(--card2);border:1px dashed var(--line);border-radius:10px;padding:10px 14px;margin:10px 0 20px}
+.compare b{color:var(--ink)}
+.arch{display:flex;align-items:center;gap:12px;margin-bottom:9px}
+.arch .aname{flex:0 0 210px;font-size:13.5px;font-weight:500}
+@media(max-width:560px){.arch .aname{flex-basis:130px}}
+.arch .abar{flex:1;height:14px;border-radius:7px;background:var(--line-soft);overflow:hidden}
+.arch .abar i{display:block;height:100%;border-radius:7px;transition:width .4s}
+.arch .aval{font-family:'IBM Plex Mono',monospace;font-size:12px;width:38px;text-align:right;color:var(--ink-soft)}
+.arch.lit .aname{font-weight:600;color:var(--ink)}
+.arch.lit .aval{color:var(--signal)}
+
+/* toolkit readout */
+.tk-group{margin-bottom:18px}
+.tk-group:last-child{margin-bottom:0}
+.tk-head{display:flex;align-items:baseline;gap:10px;margin-bottom:9px}
+.tk-head .tk-name{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:600}
+.tk-head .tk-stat{font-size:12px;color:var(--ink-faint)}
+.tk-row{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.tk-row .tk-tool{flex:0 0 180px;font-size:13px}
+@media(max-width:560px){.tk-row .tk-tool{flex-basis:110px}}
+.tk-row .tk-bar{flex:1;height:9px;border-radius:5px;background:var(--line-soft);overflow:hidden}
+.tk-row .tk-bar i{display:block;height:100%;border-radius:5px}
+.tk-row .tk-lv{font-family:'IBM Plex Mono',monospace;font-size:11px;width:64px;text-align:right;color:var(--ink-soft)}
+
+.quad-note{font-size:12.5px;color:var(--ink-soft);margin:14px 0 0;line-height:1.45}
+.quad-note b{color:var(--ink)}
+.empty{text-align:center;padding:60px 20px;color:var(--ink-soft)}
+.empty h3{font-family:'Bricolage Grotesque',sans-serif;font-size:22px;color:var(--ink);margin:0 0 8px}
+.hidden{display:none !important}
+.footer-note{margin-top:40px;font-size:12px;color:var(--ink-faint);border-top:1px solid var(--line);padding-top:18px;line-height:1.6}
+@media (prefers-reduced-motion:reduce){*{transition:none !important}}
+
+.top-in .brand{align-items:center;gap:11px}
+.logo-mark{display:inline-flex;flex:0 0 auto}
+.logo-mark svg{width:36px;height:36px;display:block}
+.brand-txt{display:flex;flex-direction:column;line-height:1.04}
+.brand-txt .sub{margin-top:1px}
+.copyright{display:flex;align-items:center;gap:14px;margin-top:40px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;color:var(--ink-soft)}
+.copyright .logo-mark svg{width:42px;height:42px}
+.copyright b{color:var(--ink);font-weight:700}
+.copyright .copysmall{font-size:11.5px;color:var(--ink-faint);display:block;margin-top:2px}
+.footer-note{margin-top:16px !important;border-top:0 !important;padding-top:0 !important}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <div class="brand"><span class="logo-mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Fingerprint mark">
+  <circle cx="48.0" cy="48.0" r="33" fill="none" stroke="#0f7a76" stroke-opacity="0.22" stroke-width="1.4"/>
+  <ellipse cx="48.0" cy="48.0" rx="33.00" ry="33.00" fill="none" stroke="#0f7a76" stroke-opacity="0.2" stroke-width="1.2"/>
+  <ellipse cx="48.0" cy="48.0" rx="33.00" ry="20.46" fill="none" stroke="#0f7a76" stroke-opacity="0.16" stroke-width="1.2"/>
+  <ellipse cx="48.0" cy="48.0" rx="33.00" ry="9.90" fill="none" stroke="#0f7a76" stroke-opacity="0.13" stroke-width="1.2"/>
+  <ellipse cx="48.0" cy="48.0" rx="13.20" ry="33.00" fill="none" stroke="#0f7a76" stroke-opacity="0.18" stroke-width="1.2"/>
+  <ellipse cx="48.0" cy="48.0" rx="24.42" ry="33.00" fill="none" stroke="#0f7a76" stroke-opacity="0.14" stroke-width="1.2"/>
+  <path d="M 55.88 46.61 A 8.00 8.00 0 1 1 50.74 40.48" fill="none" stroke="#142e2c" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M 35.81 49.17 A 13.00 13.00 0 1 1 41.82 59.56" fill="none" stroke="#142e2c" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M 62.10 61.95 A 18.00 18.00 0 1 1 67.50 47.12" fill="none" stroke="#142e2c" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M 52.20 26.49 A 23.00 23.00 0 1 1 33.94 33.14" fill="none" stroke="#142e2c" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M 37.23 74.09 A 28.00 28.00 0 1 1 59.92 76.07" fill="none" stroke="#142e2c" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M 47.05 47.96 A 4.2 4.2 0 1 1 54.95 50.84" fill="none" stroke="#142e2c" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="62.98" cy="36.96" r="7.4" fill="#f7f9f7"/>
+  <circle cx="62.98" cy="36.96" r="7.4" fill="none" stroke="#d99a1c" stroke-opacity="0.5" stroke-width="1.6"/>
+  <circle cx="62.98" cy="36.96" r="3.6" fill="#d99a1c"/>
+  <circle cx="62.98" cy="36.96" r="1.3" fill="#f7f9f7"/>
+</svg></span><span class="brand-txt"><span class="mark">Fingerprint</span><span class="sub">by SinglePoint Analytics</span></span></div>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" aria-selected="true" data-view="intro">Overview</button>
+      <button class="tab" role="tab" aria-selected="false" data-view="assess">Competencies</button>
+      <button class="tab" role="tab" aria-selected="false" data-view="toolkit">Toolkit</button>
+      <button class="tab" role="tab" aria-selected="false" data-view="readout">Readout</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- INTRO -->
+  <section id="view-intro">
+    <div class="hero">
+      <p class="eyebrow">More than one title</p>
+      <h1>You do work that <em>no single job title</em> captures.</h1>
+      <p class="lede">This instrument profiles what you can do across seven competency domains, then layers in the tools you actually wield — statistical, spatial, and delivery software. It reads the whole picture and shows the range of professional practices you register across. Not a grade. A map of who you are at work.</p>
+      <div class="cta-row">
+        <button class="primary" id="go-assess">Build a profile</button>
+        <button class="ghost" id="load-sample">Load a sample profile</button>
+      </div>
+    </div>
+    <div class="principles">
+      <div class="principle"><span class="n">LAYER 01 — COMPETENCIES</span><h3>Depth, currency, evidence</h3><p>Each skill scored on three axes: how deep, how recent, how proven. A "4" that's stale and unverified is not a 4.</p></div>
+      <div class="principle"><span class="n">LAYER 02 — TOOLKIT</span><h3>The software you wield</h3><p>Statistical, GIS &amp; spatial, and data &amp; delivery tools — with room to add your own. Breadth of craft is part of the signal.</p></div>
+      <div class="principle"><span class="n">LAYER 03 — PRACTICE SPECTRUM</span><h3>The roles you span</h3><p>The engine reads competencies + tools together and surfaces every professional practice you light up — well past one title.</p></div>
+    </div>
+  </section>
+
+  <!-- COMPETENCIES -->
+  <section id="view-assess" class="hidden">
+    <div class="section-head">
+      <div><h2>Competencies</h2><p>Pick a behavioral anchor per competency, then mark how recent, how proven, and how much you want to grow it. Empty competencies don't count.</p></div>
+      <div class="progress" id="progress">Rated <b>0</b> / 30</div>
+    </div>
+    <div class="legend-axes">
+      <div class="ax"><b>Depth</b> — assist → do → design → teach</div>
+      <div class="ax"><b>Currency</b> — when you last did it</div>
+      <div class="ax"><b>Evidence</b> — claimed, attested, or artifact-backed</div>
+      <div class="ax"><b>Interest</b> — a separate axis: where you want to go</div>
+    </div>
+    <div id="domains"></div>
+  </section>
+
+  <!-- TOOLKIT -->
+  <section id="view-toolkit" class="hidden">
+    <div class="section-head">
+      <div><h2>Toolkit</h2><p>Rate your fluency with the software you actually use. Don't see one? Add it at the bottom of its category. This is where range beyond "analyst" starts to show.</p></div>
+      <div class="progress" id="tk-progress">Rated <b>0</b> tools</div>
+    </div>
+    <div class="legend-axes">
+      <div class="ax"><b>Familiar</b> — can follow along</div>
+      <div class="ax"><b>Working</b> — productive day to day</div>
+      <div class="ax"><b>Fluent</b> — design workflows in it</div>
+      <div class="ax"><b>Expert</b> — others ask you</div>
+    </div>
+    <div id="toolcats"></div>
+  </section>
+
+  <!-- READOUT -->
+  <section id="view-readout" class="hidden">
+    <div class="section-head">
+      <div><h2>The readout</h2><p>The solid contour is your effective profile after currency and evidence. The faint contour is what you claimed before discounting — the gap between them is your confidence gap.</p></div>
+    </div>
+
+    <div id="readout-empty" class="empty">
+      <h3>Nothing to read yet</h3>
+      <p>Rate a few competencies and tools, or load the sample profile.</p>
+      <div class="cta-row" style="justify-content:center;margin-top:18px">
+        <button class="primary" id="go-assess-2">Go to competencies</button>
+        <button class="ghost" id="load-sample-2">Load a sample profile</button>
+      </div>
+    </div>
+
+    <div id="readout-content" class="hidden">
+
+      <div class="panel feature" style="margin-bottom:18px">
+        <h3>Practice spectrum</h3>
+        <p class="ph-sub">Reading competencies and tools together — every professional practice your profile registers across.</p>
+        <div class="breadth"><span class="big" id="breadth-n">0</span><span class="blab" id="breadth-lab"></span></div>
+        <div class="compare" id="breadth-compare"></div>
+        <div id="archetypes"></div>
+      </div>
+
+      <div class="readout-grid">
+        <div class="panel">
+          <h3>Profile fingerprint</h3>
+          <p class="ph-sub">Seven domains, scored 0–4. Overlay a target role to see the fit.</p>
+          <div class="rolepick">
+            <label for="role" style="font-size:13px;color:var(--ink-soft)">Target role</label>
+            <select id="role"><option value="">None — just my shape</option></select>
+          </div>
+          <div id="radar"></div>
+          <div class="radar-legend">
+            <span><i class="swatch fill" style="background:var(--signal)"></i> Effective</span>
+            <span><i class="swatch" style="border-top-color:var(--ink-faint);border-top-style:dotted"></i> Claimed</span>
+            <span id="leg-target" class="hidden"><i class="swatch" style="border-top-color:var(--warn);border-top-style:dashed"></i> Target</span>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>Fit &amp; gaps</h3>
+          <p class="ph-sub">Where you meet the target, and where the distance is.</p>
+          <div class="rolepick">
+            <span style="font-size:13px;color:var(--ink-soft)" id="fit-label">Pick a role to see the gap map.</span>
+            <span class="fit hidden" id="fit-val"><b>—</b></span>
+          </div>
+          <div class="gaps" id="gaps"></div>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:18px">
+        <h3>Toolkit proficiency</h3>
+        <p class="ph-sub">Breadth and depth of craft, by category. Breadth of tools is itself evidence of range.</p>
+        <div id="toolkit-readout"></div>
+      </div>
+
+      <div class="panel" style="margin-top:18px">
+        <h3>Ability &times; interest</h3>
+        <p class="ph-sub">Each domain by how strong it is now (across) and how much you want to grow it (up).</p>
+        <div id="quad"></div>
+        <p class="quad-note"><b>Leverage</b> strong &amp; wanted &nbsp;·&nbsp; <b>Grow</b> wanted but thin &nbsp;·&nbsp; <b>Maintain</b> strong but low pull &nbsp;·&nbsp; <b>Park</b> neither.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="copyright"><span class="logo-mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Fingerprint mark">
+  <circle cx="48.0" cy="48.0" r="33" fill="none" stroke="#0f7a76" stroke-opacity="0.22" stroke-width="1.4"/>
+  <ellipse cx="48.0" cy="48.0" rx="33.00" ry="33.00" fill="none" stroke="#0f7a76" stroke-opacity="0.2" stroke-width="1.2"/>
+  <ellipse cx="48.0" cy="48.0" rx="33.00" ry="20.46" fill="none" stroke="#0f7a76" stroke-opacity="0.16" stroke-width="1.2"/>
+  <ellipse cx="48.0" cy="48.0" rx="33.00" ry="9.90" fill="none" stroke="#0f7a76" stroke-opacity="0.13" stroke-width="1.2"/>
+  <ellipse cx="48.0" cy="48.0" rx="13.20" ry="33.00" fill="none" stroke="#0f7a76" stroke-opacity="0.18" stroke-width="1.2"/>
+  <ellipse cx="48.0" cy="48.0" rx="24.42" ry="33.00" fill="none" stroke="#0f7a76" stroke-opacity="0.14" stroke-width="1.2"/>
+  <path d="M 55.88 46.61 A 8.00 8.00 0 1 1 50.74 40.48" fill="none" stroke="#142e2c" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M 35.81 49.17 A 13.00 13.00 0 1 1 41.82 59.56" fill="none" stroke="#142e2c" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M 62.10 61.95 A 18.00 18.00 0 1 1 67.50 47.12" fill="none" stroke="#142e2c" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M 52.20 26.49 A 23.00 23.00 0 1 1 33.94 33.14" fill="none" stroke="#142e2c" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M 37.23 74.09 A 28.00 28.00 0 1 1 59.92 76.07" fill="none" stroke="#142e2c" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M 47.05 47.96 A 4.2 4.2 0 1 1 54.95 50.84" fill="none" stroke="#142e2c" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="62.98" cy="36.96" r="7.4" fill="#f7f9f7"/>
+  <circle cx="62.98" cy="36.96" r="7.4" fill="none" stroke="#d99a1c" stroke-opacity="0.5" stroke-width="1.6"/>
+  <circle cx="62.98" cy="36.96" r="3.6" fill="#d99a1c"/>
+  <circle cx="62.98" cy="36.96" r="1.3" fill="#f7f9f7"/>
+</svg></span><div><b>Fingerprint™</b> · Competency Instrument · Created by SinglePoint Analytics, LLC<span class="copysmall">© 2026 SinglePoint Analytics, LLC. All rights reserved. Redesigning Systems. Reimagining Health.</span></div></div>
+  <p class="footer-note">Item bank derived from the seven Health Equity competency domains and the epidemiology, biostatistics, and CEPH core competency set. Toolkit and practice-spectrum weights are tunable. Effective competency score = depth × currency × evidence; tool fluency feeds the practice spectrum alongside competencies; interest is tracked on its own axis and never folded into ability.</p>
+</div>
+
+<script>
+/* ============ COMPETENCY DATA ============ */
+const DOMAINS=[
+ {id:1,num:"Domain I",name:"Data Analytics & Assessment",color:"--d1",comps:[
+  {t:"Conduct and interpret data analyses to answer research questions",s:"EPI 4"},
+  {t:"Manage datasets using statistical software",s:"EPI 5 / BIO 2"},
+  {t:"Apply biostatistical principles to study design and planning",s:"BIO 1"},
+  {t:"Analyze data with methodological concepts and interpret results",s:"BIO 3 / CEPH 3"},
+  {t:"Select quantitative and qualitative data-collection methods for context",s:"CEPH 2"},
+  {t:"Assess population needs, assets, and capacities",s:"CEPH 7"}]},
+ {id:2,num:"Domain II",name:"Public Health Sciences",color:"--d2",comps:[
+  {t:"Identify and assess disease patterns to form hypotheses",s:"EPI 1"},
+  {t:"Plan and design epidemiologic studies (observational & experimental)",s:"EPI 2"},
+  {t:"Evaluate studies and identify limitations and sources of bias",s:"EPI 3"},
+  {t:"Apply epidemiological methods across diverse settings",s:"CEPH 1"},
+  {t:"Compare structure and function of health systems across settings",s:"CEPH 5"}]},
+ {id:3,num:"Domain III",name:"Communication",color:"--d3",comps:[
+  {t:"Synthesize data and literature to communicate findings",s:"EPI 6"},
+  {t:"Communicate statistical results in plain language",s:"BIO 4"},
+  {t:"Select communication strategy for different audiences and sectors",s:"CEPH 18"},
+  {t:"Communicate content in writing and oral presentation",s:"CEPH 19"},
+  {t:"Apply cultural competence in communicating content",s:"CEPH 20"}]},
+ {id:4,num:"Domain IV",name:"Community Partnership",color:"--d4",comps:[
+  {t:"Apply cultural values and practices to program design",s:"CEPH 8"},
+  {t:"Identify stakeholders and build coalitions and partnerships",s:"CEPH 13"},
+  {t:"Perform effectively on interprofessional teams",s:"CEPH 21"},
+  {t:"Address structural bias, social inequity, and racism",s:"CEPH 6"}]},
+ {id:5,num:"Domain V",name:"Management & Finance",color:"--d5",comps:[
+  {t:"Apply principles and tools of budget and resource management",s:"CEPH 10"},
+  {t:"Select methods to evaluate public health programs",s:"CEPH 11"},
+  {t:"Apply ethics of data confidentiality and interpretation",s:"BIO 5"}]},
+ {id:6,num:"Domain VI",name:"Leadership & Systems Thinking",color:"--d6",comps:[
+  {t:"Apply leadership, governance, and management principles",s:"CEPH 16"},
+  {t:"Apply negotiation and mediation skills",s:"CEPH 17"},
+  {t:"Apply systems-thinking tools to a public health issue",s:"CEPH 22"}]},
+ {id:7,num:"Domain VII",name:"Policy & Program Planning",color:"--d7",comps:[
+  {t:"Design a population-based policy, program, or intervention",s:"CEPH 9"},
+  {t:"Navigate the dimensions of the policy-making process",s:"CEPH 12"},
+  {t:"Advocate for policies that improve health in diverse populations",s:"CEPH 14"},
+  {t:"Evaluate policies for impact on health and equity",s:"CEPH 15"}]},
+];
+const DEPTH=[{v:0,l:"Not yet"},{v:1,l:"Assist"},{v:2,l:"Independent"},{v:3,l:"Design"},{v:4,l:"Teach"}];
+const CURRENCY=[{v:0.50,l:">3 yrs"},{v:0.75,l:"1–3 yrs"},{v:0.90,l:"<1 yr"},{v:1.00,l:"Now"}];
+const EVIDENCE=[{v:0.70,l:"Self"},{v:0.85,l:"Peer"},{v:1.00,l:"Artifact"}];
+const INTEREST=[{v:-1,l:"Avoid"},{v:0,l:"Neutral"},{v:1,l:"Grow"},{v:2,l:"Passion"}];
+
+/* ============ TOOLKIT DATA ============ */
+const FLUENCY=[{v:0,l:"—"},{v:1,l:"Familiar"},{v:2,l:"Working"},{v:3,l:"Fluent"},{v:4,l:"Expert"}];
+const TOOLCATS=[
+ {cat:"stat",name:"Statistical & Analytic",color:"--t-stat",items:[
+  "R","SAS","Stata","SPSS","Python (pandas / statsmodels)","Julia","JMP","Epi Info","OpenEpi","Stan / JAGS"]},
+ {cat:"gis",name:"GIS & Spatial",color:"--t-gis",items:[
+  "ArcGIS Pro","ArcGIS Online","QGIS","GeoDa","SaTScan","Google Earth Engine","PostGIS","R (sf / spatial)","GeoPandas","ArcGIS StoryMaps"]},
+ {cat:"data",name:"Data, Viz & Delivery",color:"--t-data",items:[
+  "SQL","Git / GitHub","Quarto / R Markdown","Tableau","Power BI","R Shiny","Streamlit","REDCap","Excel / Power Query","dbt / Airflow"]},
+];
+
+/* ============ ROLES ============ */
+const ROLES=[
+ {id:"da1",name:"Data Analyst I",t:[3,2,2,1,1,1,1]},
+ {id:"da2",name:"Senior Data Analyst",t:[4,3,3,2,2,2,1]},
+ {id:"epi2",name:"Epidemiologist II",t:[3,4,3,2,2,2,2]},
+ {id:"surv",name:"Surveillance / Informatics Lead",t:[4,4,3,3,3,3,2]},
+ {id:"eval",name:"Program Evaluation Lead",t:[3,3,3,3,3,2,4]},
+ {id:"mgr",name:"Public Health Manager",t:[2,2,3,3,4,4,3]},
+];
+
+/* ============ ARCHETYPES (practice spectrum) ============
+ dom: weights over domain idx 0..6 ; tool: weights over categories */
+const ARCHETYPES=[
+ {name:"Spatial Epidemiologist", dom:{1:2,0:1.5,6:0.5}, tool:{gis:3,stat:1.5}},
+ {name:"Surveillance Informaticist", dom:{0:2,1:1.5}, tool:{data:3,stat:1.5}},
+ {name:"Biostatistician / Methodologist", dom:{0:2.5,1:1.5}, tool:{stat:3}},
+ {name:"Translational Data Storyteller", dom:{2:2.5,0:1}, tool:{data:1.5,stat:0.5}},
+ {name:"Program Evaluator", dom:{6:2,4:1.5,2:1}, tool:{stat:1,data:1}},
+ {name:"Health Systems Strategist", dom:{5:2.5,6:1.5,3:1}, tool:{}},
+ {name:"Community-Engaged Researcher", dom:{3:2.5,2:1.5,1:1}, tool:{}},
+ {name:"Applied Data Engineer", dom:{0:2}, tool:{data:3,stat:1}},
+];
+const LIT_THRESHOLD=55;
+
+/* ============ STATE ============ */
+const state=DOMAINS.map(d=>d.comps.map(()=>({d:null,c:3,e:0,i:1})));
+const toolState={}; // key `${cat}::${name}` -> fluency idx 0..4
+const customTools={stat:[],gis:[],data:[]};
+let currentRole="";
+
+/* ============ SCORING ============ */
+function compEffective(c){if(c.d===null)return null;return DEPTH[c.d].v*CURRENCY[c.c].v*EVIDENCE[c.e].v;}
+function compClaimed(c){return c.d===null?null:DEPTH[c.d].v;}
+function domainScores(){
+ return DOMAINS.map((dom,di)=>{
+  let eff=[],cla=[],ints=[];
+  dom.comps.forEach((_,ci)=>{const c=state[di][ci];const ef=compEffective(c);if(ef!==null){eff.push(ef);cla.push(compClaimed(c));ints.push(INTEREST[c.i].v);}});
+  const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
+  return{effective:avg(eff),claimed:avg(cla),interest:ints.length?avg(ints):0,rated:eff.length,total:dom.comps.length};
+ });
+}
+function ratedCount(){let n=0;state.forEach(d=>d.forEach(c=>{if(c.d!==null)n++;}));return n;}
+function allToolsOf(cat){return TOOLCATS.find(t=>t.cat===cat).items.concat(customTools[cat]);}
+function toolFluency(cat,name){return toolState[cat+"::"+name]??0;}
+function toolsRated(){let n=0;Object.values(toolState).forEach(v=>{if(v>0)n++;});return n;}
+function catStrength(cat){ // mean of top-3 nonzero fluencies, 0..4
+ const vals=allToolsOf(cat).map(n=>toolFluency(cat,n)).filter(v=>v>0).sort((a,b)=>b-a).slice(0,3);
+ return vals.length?vals.reduce((a,b)=>a+b,0)/vals.length:0;
+}
+function archetypeScore(a){
+ const sc=domainScores();let num=0,den=0;
+ Object.entries(a.dom).forEach(([i,w])=>{num+=w*(sc[+i].effective/4);den+=w;});
+ Object.entries(a.tool).forEach(([cat,w])=>{num+=w*(catStrength(cat)/4);den+=w;});
+ return den?Math.round(100*num/den):0;
+}
+
+/* ============ ASSESSMENT UI ============ */
+function seg(opts,sel,onpick,cls=""){
+ const w=document.createElement('div');w.className='seg '+cls;
+ opts.forEach((o,idx)=>{const b=document.createElement('button');b.textContent=o.l;b.setAttribute('aria-pressed',sel===idx?'true':'false');b.onclick=()=>onpick(idx);w.appendChild(b);});
+ return w;
+}
+function buildAssessment(){
+ const root=document.getElementById('domains');root.innerHTML='';
+ DOMAINS.forEach((dom,di)=>{
+  const sc=domainScores()[di];
+  const box=document.createElement('div');box.className='domain'+(di===0?' open':'');
+  const bar=document.createElement('button');bar.className='domain-bar';
+  bar.innerHTML=`<span class="dchip" style="background:var(${dom.color})"></span>
+   <span class="dlabel"><span class="dnum">${dom.num}</span><span class="dname">${dom.name}</span></span>
+   <span class="dscore"><b>${sc.effective.toFixed(1)}</b>${sc.rated}/${sc.total} rated</span>
+   <svg class="chev" width="16" height="16" viewBox="0 0 16 16"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  bar.onclick=()=>box.classList.toggle('open');box.appendChild(bar);
+  const body=document.createElement('div');body.className='domain-body';
+  dom.comps.forEach((comp,ci)=>{
+   const cell=state[di][ci];const c=document.createElement('div');c.className='comp';
+   const top=document.createElement('div');top.className='ctop';top.innerHTML=`<div class="ctext">${comp.t}</div><div class="csrc">${comp.s}</div>`;c.appendChild(top);
+   const ctr=document.createElement('div');ctr.className='controls';
+   const mk=(label,opts,key,cls="")=>{const w=document.createElement('div');w.className='ctrl';const l=document.createElement('div');l.className='clab';l.textContent=label;w.appendChild(l);w.appendChild(seg(opts,cell[key],idx=>{cell[key]=idx;refreshAssess();},cls));return w;};
+   ctr.appendChild(mk('Depth',DEPTH,'d'));ctr.appendChild(mk('Currency',CURRENCY,'c'));ctr.appendChild(mk('Evidence',EVIDENCE,'e'));ctr.appendChild(mk('Interest',INTEREST,'i','tone'));
+   c.appendChild(ctr);body.appendChild(c);
+  });
+  box.appendChild(body);root.appendChild(box);
+ });
+ document.getElementById('progress').innerHTML=`Rated <b>${ratedCount()}</b> / 30`;
+}
+function refreshAssess(){
+ const open=[...document.querySelectorAll('#domains .domain')].map(d=>d.classList.contains('open'));
+ buildAssessment();
+ [...document.querySelectorAll('#domains .domain')].forEach((d,i)=>d.classList.toggle('open',open[i]));
+}
+
+/* ============ TOOLKIT UI ============ */
+function buildToolkit(){
+ const root=document.getElementById('toolcats');root.innerHTML='';
+ TOOLCATS.forEach(tc=>{
+  const items=allToolsOf(tc.cat);
+  const rated=items.filter(n=>toolFluency(tc.cat,n)>0).length;
+  const box=document.createElement('div');box.className='toolcat';
+  const head=document.createElement('div');head.className='toolcat-head';
+  head.innerHTML=`<span class="tchip" style="background:var(${tc.color})"></span><h3>${tc.name}</h3><span class="tcount">${rated}/${items.length}</span>`;
+  box.appendChild(head);
+  items.forEach(name=>{
+   const isCustom=customTools[tc.cat].includes(name);
+   const row=document.createElement('div');row.className='tool';
+   row.innerHTML=`<span class="tname">${name}${isCustom?' <small>· added</small>':''}</span>`;
+   const sel=toolFluency(tc.cat,name);
+   row.appendChild(seg(FLUENCY,sel,idx=>{toolState[tc.cat+"::"+name]=idx;refreshToolkit();}));
+   box.appendChild(row);
+  });
+  const add=document.createElement('div');add.className='addtool';
+  const inp=document.createElement('input');inp.placeholder=`Add a ${tc.name.toLowerCase()} tool…`;inp.setAttribute('aria-label',`Add a ${tc.name} tool`);
+  const btn=document.createElement('button');btn.textContent='Add';
+  const doAdd=()=>{const v=inp.value.trim();if(v&&!allToolsOf(tc.cat).includes(v)){customTools[tc.cat].push(v);toolState[tc.cat+"::"+v]=2;refreshToolkit();}};
+  btn.onclick=doAdd;inp.onkeydown=e=>{if(e.key==='Enter')doAdd();};
+  add.appendChild(inp);add.appendChild(btn);box.appendChild(add);
+  root.appendChild(box);
+ });
+ document.getElementById('tk-progress').innerHTML=`Rated <b>${toolsRated()}</b> tools`;
+}
+function refreshToolkit(){buildToolkit();}
+
+/* ============ RADAR ============ */
+function radarPoint(cx,cy,R,i,n,val){const ang=-Math.PI/2+i*(2*Math.PI/n);const r=(val/4)*R;return[cx+r*Math.cos(ang),cy+r*Math.sin(ang)];}
+function polyPath(cx,cy,R,vals){return vals.map((v,i)=>radarPoint(cx,cy,R,i,vals.length,v)).map(p=>p.join(',')).join(' ');}
+function drawRadar(){
+ const sc=domainScores();const n=DOMAINS.length;const W=460,H=420,cx=W/2,cy=H/2+6,R=140;
+ const eff=sc.map(s=>s.effective),cla=sc.map(s=>s.claimed);
+ const role=ROLES.find(r=>r.id===currentRole);
+ let rings='';for(let k=1;k<=4;k++)rings+=`<polygon points="${polyPath(cx,cy,R,Array(n).fill(k))}" fill="none" stroke="var(--line)" stroke-width="1"/>`;
+ let axes='',labels='';
+ for(let i=0;i<n;i++){
+  const[x,y]=radarPoint(cx,cy,R,i,n,4);axes+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="var(--line)" stroke-width="1"/>`;
+  const[lx,ly]=radarPoint(cx,cy,R+30,i,n,4);const anchor=Math.abs(lx-cx)<6?'middle':(lx>cx?'start':'end');
+  const dom=DOMAINS[i];const short=dom.name.split(' & ')[0].split(' ').slice(0,2).join(' ');
+  labels+=`<text x="${lx}" y="${ly}" text-anchor="${anchor}" dominant-baseline="middle" font-family="IBM Plex Mono,monospace" font-size="10.5" font-weight="500" fill="var(${dom.color})">${dom.num.replace('Domain ','')} ${short}</text>`;
+ }
+ const claimedPoly=`<polygon points="${polyPath(cx,cy,R,cla)}" fill="none" stroke="var(--ink-faint)" stroke-width="1.4" stroke-dasharray="2 3"/>`;
+ const effFill=`<polygon points="${polyPath(cx,cy,R,eff)}" fill="rgba(15,122,118,.16)" stroke="var(--signal)" stroke-width="2.4" stroke-linejoin="round"/>`;
+ let effDots='';eff.forEach((v,i)=>{const[x,y]=radarPoint(cx,cy,R,i,n,v);effDots+=`<circle cx="${x}" cy="${y}" r="3.4" fill="var(--signal)"/>`;});
+ let targetPoly='';if(role)targetPoly=`<polygon points="${polyPath(cx,cy,R,role.t)}" fill="none" stroke="var(--warn)" stroke-width="2" stroke-dasharray="6 4" stroke-linejoin="round"/>`;
+ document.getElementById('radar').innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Competency radar across seven domains">${rings}${axes}${claimedPoly}${effFill}${targetPoly}${effDots}${labels}</svg>`;
+ document.getElementById('leg-target').classList.toggle('hidden',!role);
+}
+
+/* ============ GAPS ============ */
+function drawGaps(){
+ const sc=domainScores();const role=ROLES.find(r=>r.id===currentRole);
+ const gapsEl=document.getElementById('gaps'),fitLabel=document.getElementById('fit-label'),fitVal=document.getElementById('fit-val');
+ gapsEl.innerHTML='';
+ if(!role){fitLabel.classList.remove('hidden');fitLabel.textContent='Pick a role to see the gap map.';fitVal.classList.add('hidden');return;}
+ fitLabel.classList.add('hidden');fitVal.classList.remove('hidden');
+ let met=0;
+ DOMAINS.forEach((dom,i)=>{
+  const have=sc[i].effective,need=role.t[i],diff=have-need,ok=diff>=-0.25;if(ok)met++;
+  const row=document.createElement('div');row.className='gap '+(ok?'met':'short');
+  const fillPct=Math.max(0,Math.min(1,have/Math.max(need,0.01)))*100;const barColor=ok?'var(--signal)':'var(--warn)';
+  row.innerHTML=`<span class="gname">${dom.num.replace('Domain ','')} · ${dom.name}</span><span class="gbar"><i style="width:${fillPct}%;background:${barColor}"></i></span><span class="gtag">${ok?'✓ met':diff.toFixed(1)}</span>`;
+  gapsEl.appendChild(row);
+ });
+ fitVal.innerHTML=`<b>${met}/${DOMAINS.length}</b> domains met · ${Math.round(met/DOMAINS.length*100)}%`;
+}
+
+/* ============ PRACTICE SPECTRUM ============ */
+function drawSpectrum(){
+ const scored=ARCHETYPES.map(a=>({name:a.name,score:archetypeScore(a)})).sort((x,y)=>y.score-x.score);
+ const lit=scored.filter(a=>a.score>=LIT_THRESHOLD).length;
+ document.getElementById('breadth-n').textContent=lit;
+ document.getElementById('breadth-lab').innerHTML=lit<=1
+   ? `professional practice your profile clearly registers across.`
+   : `distinct professional practices your profile registers across — at ${LIT_THRESHOLD}%+ each.`;
+ const cmp=document.getElementById('breadth-compare');
+ cmp.innerHTML=lit>=3
+   ? `A profile that fit neatly under one title would light up <b>1–2</b> of these. Yours lights up <b>${lit}</b>. That range is the point — it's what a single job title can't hold.`
+   : `Rate more competencies and tools to reveal the full spread. Most multi-disciplinary profiles light up <b>3 or more</b> practices.`;
+ const root=document.getElementById('archetypes');root.innerHTML='';
+ scored.forEach(a=>{
+  const isLit=a.score>=LIT_THRESHOLD;
+  const row=document.createElement('div');row.className='arch'+(isLit?' lit':'');
+  const color=isLit?'var(--signal)':'var(--ink-faint)';
+  row.innerHTML=`<span class="aname">${a.name}</span><span class="abar"><i style="width:${a.score}%;background:${color}"></i></span><span class="aval">${a.score}</span>`;
+  root.appendChild(row);
+ });
+}
+
+/* ============ TOOLKIT READOUT ============ */
+function drawToolkitReadout(){
+ const root=document.getElementById('toolkit-readout');root.innerHTML='';
+ let any=false;
+ TOOLCATS.forEach(tc=>{
+  const rows=allToolsOf(tc.cat).map(n=>({n,v:toolFluency(tc.cat,n)})).filter(r=>r.v>0).sort((a,b)=>b.v-a.v);
+  if(!rows.length)return;any=true;
+  const g=document.createElement('div');g.className='tk-group';
+  g.innerHTML=`<div class="tk-head"><span class="tk-name" style="color:var(${tc.color})">${tc.name}</span><span class="tk-stat">${rows.length} tools · strength ${catStrength(tc.cat).toFixed(1)}/4</span></div>`;
+  rows.forEach(r=>{
+   const row=document.createElement('div');row.className='tk-row';
+   row.innerHTML=`<span class="tk-tool">${r.n}</span><span class="tk-bar"><i style="width:${r.v/4*100}%;background:var(${tc.color})"></i></span><span class="tk-lv">${FLUENCY[r.v].l}</span>`;
+   g.appendChild(row);
+  });
+  root.appendChild(g);
+ });
+ if(!any)root.innerHTML='<p style="color:var(--ink-soft);font-size:13.5px;margin:0">No tools rated yet — head to the Toolkit tab to add some.</p>';
+}
+
+/* ============ QUADRANT ============ */
+function drawQuad(){
+ const sc=domainScores();const W=620,H=360,pad=46;const x0=pad,x1=W-pad,y0=H-pad,y1=pad;const xMid=(x0+x1)/2,yMid=(y0+y1)/2;
+ const sx=v=>x0+(v/4)*(x1-x0),sy=v=>y0-((v+1)/3)*(y0-y1);
+ let g=`<rect x="${x0}" y="${y1}" width="${x1-x0}" height="${y0-y1}" fill="var(--card2)" stroke="var(--line)"/>
+  <line x1="${xMid}" y1="${y1}" x2="${xMid}" y2="${y0}" stroke="var(--line)" stroke-dasharray="3 4"/>
+  <line x1="${x0}" y1="${yMid}" x2="${x1}" y2="${yMid}" stroke="var(--line)" stroke-dasharray="3 4"/>`;
+ const ql=(t,x,y,a)=>`<text x="${x}" y="${y}" text-anchor="${a}" font-family="IBM Plex Mono,monospace" font-size="10.5" letter-spacing="1" fill="var(--ink-faint)">${t}</text>`;
+ g+=ql('GROW',x0+8,y1+16,'start')+ql('LEVERAGE',x1-8,y1+16,'end')+ql('PARK',x0+8,y0-8,'start')+ql('MAINTAIN',x1-8,y0-8,'end');
+ g+=`<text x="${xMid}" y="${y0+30}" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10" fill="var(--ink-faint)">ABILITY →</text>`;
+ g+=`<text x="${x0-30}" y="${yMid}" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10" fill="var(--ink-faint)" transform="rotate(-90 ${x0-30} ${yMid})">INTEREST →</text>`;
+ let dots='';
+ DOMAINS.forEach((dom,i)=>{if(sc[i].rated===0)return;const x=sx(sc[i].effective),y=sy(sc[i].interest);
+  dots+=`<circle cx="${x}" cy="${y}" r="9" fill="var(${dom.color})" fill-opacity="0.85" stroke="#fff" stroke-width="1.5"/><text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Mono,monospace" font-size="9" font-weight="600" fill="#fff">${dom.id}</text>`;});
+ document.getElementById('quad').innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Ability by interest quadrant">${g}${dots}</svg>`;
+}
+
+/* ============ READOUT ============ */
+function renderReadout(){
+ const has=ratedCount()>0||toolsRated()>0;
+ document.getElementById('readout-empty').classList.toggle('hidden',has);
+ document.getElementById('readout-content').classList.toggle('hidden',!has);
+ if(!has)return;
+ drawSpectrum();drawRadar();drawGaps();drawToolkitReadout();drawQuad();
+}
+
+/* ============ VIEWS ============ */
+function showView(v){
+ ['intro','assess','toolkit','readout'].forEach(name=>document.getElementById('view-'+name).classList.toggle('hidden',name!==v));
+ document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.view===v?'true':'false'));
+ if(v==='readout')renderReadout();
+ window.scrollTo({top:0,behavior:'instant'});
+}
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>showView(t.dataset.view));
+document.getElementById('go-assess').onclick=()=>showView('assess');
+document.getElementById('go-assess-2').onclick=()=>showView('assess');
+
+/* ============ SAMPLE ============ */
+function loadSample(){
+ const s={
+  0:[{d:4,c:3,e:2,i:1},{d:4,c:3,e:2,i:1},{d:3,c:2,e:1,i:2},{d:4,c:3,e:2,i:2},{d:3,c:2,e:1,i:1},{d:2,c:1,e:0,i:1}],
+  1:[{d:3,c:2,e:1,i:2},{d:3,c:1,e:1,i:1},{d:4,c:3,e:2,i:2},{d:3,c:2,e:1,i:1},{d:2,c:0,e:0,i:0}],
+  2:[{d:3,c:2,e:2,i:2},{d:3,c:3,e:1,i:1},{d:2,c:2,e:0,i:2},{d:3,c:2,e:1,i:1},{d:2,c:1,e:0,i:1}],
+  3:[{d:2,c:1,e:0,i:1},{d:2,c:1,e:0,i:2},{d:3,c:2,e:1,i:1},{d:2,c:1,e:0,i:2}],
+  4:[{d:2,c:1,e:0,i:1},{d:2,c:0,e:0,i:1},{d:3,c:2,e:1,i:0}],
+  5:[{d:2,c:1,e:0,i:2},{d:1,c:1,e:0,i:1},{d:3,c:2,e:1,i:1}],
+  6:[{d:1,c:0,e:0,i:2},{d:2,c:1,e:0,i:1},{d:2,c:0,e:0,i:2},{d:1,c:0,e:0,i:1}],
+ };
+ Object.keys(s).forEach(di=>s[di].forEach((v,ci)=>state[+di][ci]={...v}));
+ const ts={
+  "stat::R":4,"stat::Python (pandas / statsmodels)":3,"stat::SAS":4,"stat::Stata":2,"stat::SPSS":2,"stat::Epi Info":2,"stat::OpenEpi":1,
+  "gis::ArcGIS Pro":3,"gis::QGIS":3,"gis::GeoDa":3,"gis::SaTScan":3,"gis::PostGIS":2,"gis::Google Earth Engine":1,
+  "data::SQL":3,"data::Git / GitHub":3,"data::Quarto / R Markdown":3,"data::Tableau":2,"data::Power BI":1,"data::R Shiny":3,"data::Streamlit":3,"data::REDCap":2,
+ };
+ Object.keys(toolState).forEach(k=>delete toolState[k]);
+ Object.assign(toolState,ts);
+ buildAssessment();buildToolkit();showView('readout');
+}
+document.getElementById('load-sample').onclick=loadSample;
+document.getElementById('load-sample-2').onclick=loadSample;
+
+/* ============ ROLE SELECT ============ */
+const roleSel=document.getElementById('role');
+ROLES.forEach(r=>{const o=document.createElement('option');o.value=r.id;o.textContent=r.name;roleSel.appendChild(o);});
+roleSel.onchange=()=>{currentRole=roleSel.value;drawRadar();drawGaps();};
+
+/* ============ INIT ============ */
+buildAssessment();buildToolkit();showView('intro');
+</script>
+<script>
+if('serviceWorker' in navigator && location.protocol.indexOf('http')===0){
+  navigator.serviceWorker.register('sw.js').catch(function(){});
+}
+</script>
+</body>
+</html>
